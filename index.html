@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Google SEO Meta Tags -->
+  <title>AITMAD MD BOT — WhatsApp Multi-Device Pairing &amp; Control Studio</title>
+  <meta name="title" content="AITMAD MD BOT — WhatsApp Multi-Device Pairing &amp; Control Studio" />
+  <meta name="description" content="Official AITMAD MD BOT portal by اعتماد. Generate your instant 8-character WhatsApp Multi-Device pairing code, connect Baileys bot sessions in seconds, and monitor live server uptime and active bots." />
+  <meta name="keywords" content="AITMAD MD BOT, AITMAD MD, AITMAD WhatsApp Bot, WhatsApp MD Bot, WhatsApp Pairing Code, Baileys WhatsApp Bot, Multi-Device Bot, اعتماد" />
+  <meta name="author" content="اعتماد (AITMAD)" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="google-site-verification" content="3091708276d2a5b2" />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Open Graph / WhatsApp / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AITMAD MD BOT — WhatsApp Pairing &amp; Control Studio" />
+  <meta property="og:description" content="Connect your WhatsApp account to AITMAD MD BOT with an 8-character pairing code. Monitor live nodes, slot capacity, and Railway server uptime in real time." />
+  <meta property="og:site_name" content="AITMAD MD BOT" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AITMAD MD BOT — WhatsApp MD Bot Studio" />
+  <meta name="twitter:description" content="Official AITMAD MD BOT pairing portal &amp; live session monitor crafted by اعتماد." />
+
+  <!-- Structured Data (Schema.org) for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "AITMAD MD BOT",
+        "alternateName": ["AITMAD MD", "Aitmad Bot", "اعتماد"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AITMAD MD BOT",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Web, Android, iOS, WhatsApp Multi-Device",
+        "description": "Official AITMAD MD BOT Control Studio for generating 8-character WhatsApp Multi-Device pairing codes and monitoring live bot sessions and server uptime.",
+        "author": {
+          "@type": "Person",
+          "name": "اعتماد"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I connect my WhatsApp to AITMAD MD BOT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter your WhatsApp number with country code on the AITMAD MD BOT Pairing Studio, click Generate Pairing Code, then open WhatsApp > Settings > Linked Devices > Link with phone number instead, and enter the 8-character code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AITMAD MD BOT free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, AITMAD MD BOT is free to pair using the official web control studio when slots are available."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who created AITMAD MD BOT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AITMAD MD BOT is created and maintained by اعتماد."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #09090B;
+      --surface: rgba(20, 20, 24, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --amber: #F59E0B;
+      --amber-light: #FCD34D;
+      --emerald: #10B981;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #FAFAFA;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Floating Background Orbs */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.09), transparent 48%),
+        radial-gradient(circle at 12% 75%, rgba(16, 185, 129, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 80%, rgba(249, 115, 22, 0.07), transparent 45%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: rgba(245, 158, 11, 0.16);
+      top: -120px;
+      left: 15%;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: rgba(16, 185, 129, 0.12);
+      bottom: -80px;
+      right: 10%;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(234, 88, 12, 0.12);
+      top: 40%;
+      left: -80px;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 28px) scale(1.08); }
+      100% { transform: translate(-24px, -18px) scale(0.95); }
+    }
+
+    /* Subtle Dot Matrix */
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 90%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 90%);
+    }
+
+    /* Studio Cards with Smooth Hover Glow */
+    .studio-card {
+      position: relative;
+      background: linear-gradient(170deg, rgba(24, 24, 28, 0.82) 0%, rgba(12, 12, 15, 0.92) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .studio-card:hover {
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.95), 0 0 40px -18px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .accent-line {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.45), rgba(251, 191, 36, 0.65), rgba(16, 185, 129, 0.35), transparent);
+      background-size: 200% 100%;
+      animation: lineFlow 7s linear infinite;
+    }
+
+    @keyframes lineFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .icon-tile {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(234, 88, 12, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #FCD34D;
+    }
+
+    /* Primary Button */
+    .btn-amber {
+      background: linear-gradient(100deg, #F59E0B 0%, #FBBF24 50%, #F97316 100%);
+      background-size: 200% 100%;
+      color: #09090B;
+      box-shadow: 0 12px 28px -10px rgba(245, 158, 11, 0.5);
+      transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-amber:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 16px 34px -10px rgba(245, 158, 11, 0.65);
+    }
+
+    /* Vault Shimmer Box */
+    .vault-code-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(20, 18, 14, 0.96), rgba(30, 24, 15, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      box-shadow: 0 0 38px rgba(245, 158, 11, 0.16), inset 0 0 20px rgba(251, 191, 36, 0.06);
+    }
+
+    .vault-code-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(252, 211, 77, 0.14) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: shimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translateX(-120%); }
+      55% { transform: translateX(120%); }
+    }
+
+    /* Status Badges */
+    .badge-online {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.18);
+    }
+
+    .badge-offline {
+      background: rgba(239, 68, 68, 0.13);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FCA5A5;
+    }
+
+    .badge-checking {
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+    }
+
+    /* Smooth Entrance Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Signal Wave Bars */
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 60%, rgba(245, 158, 11, 0.12) 100%);
+      animation: wavePulse 1.9s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    .dot-pulse {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.45); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Animated Ambient Stage -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="dot-grid" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-2xl border border-amber-400/40 bg-zinc-950/95 px-4 py-3 text-sm font-medium text-amber-100 shadow-2xl backdrop-blur-xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#09090B]/75 backdrop-blur-2xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 group" aria-label="AITMAD MD BOT Home">
+        <div class="icon-tile flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+          <i data-lucide="terminal" class="h-5 w-5 stroke-[2.2]"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-base font-bold tracking-tight text-white sm:text-lg">AITMAD MD</span>
+            <span class="hidden rounded-md border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300 sm:inline-block">Studio v5</span>
+          </div>
+          <p class="text-[11px] font-medium text-zinc-400">WhatsApp MD Control Center</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-zinc-400 md:flex" aria-label="Primary Navigation">
+        <a href="#pairing-portal" class="transition-colors hover:text-amber-300">Pairing</a>
+        <a href="#network-overview" class="transition-colors hover:text-amber-300">Telemetry</a>
+        <a href="#quick-start" class="transition-colors hover:text-amber-300">Steps</a>
+        <a href="#faq" class="transition-colors hover:text-amber-300">About</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="refresh-status-btn" type="button" title="Refresh Backend Status"
+                class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-zinc-300 transition hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-amber-300"
+                aria-label="Refresh server status">
+          <i id="refresh-icon" data-lucide="refresh-cw" class="h-4 w-4"></i>
+        </button>
+
+        <div id="server-status-badge"
+             class="badge-checking inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider transition-all sm:text-xs">
+          <span id="server-status-dot" class="dot-pulse h-2 w-2 rounded-full bg-amber-400"></span>
+          <span id="server-status-text">CHECKING...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="top" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-14">
+
+    <!-- Hero -->
+    <section class="reveal is-visible mb-10 text-center sm:mb-12">
+      <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-md">
+        <span class="dot-pulse h-2 w-2 rounded-full bg-amber-400"></span>
+        <span>Multi-Device Pairing Engine</span>
+        <span class="text-zinc-600">•</span>
+        <span id="backend-latency" class="font-mono text-amber-300">Connecting...</span>
+      </div>
+
+      <h1 class="font-display mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.06]">
+        Pair your bot in
+        <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">seconds</span>
+      </h1>
+
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+        Official <strong class="text-zinc-200">AITMAD MD BOT</strong> studio crafted by <strong class="text-amber-300">اعتماد</strong>. Generate an 8-character WhatsApp Multi-Device pairing code and track live nodes with real-time telemetry.
+      </p>
+
+      <!-- Backend Alert Banner -->
+      <div id="backend-alert" class="mx-auto mt-6 hidden max-w-2xl items-center justify-between gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-left text-xs text-red-200 backdrop-blur-md sm:text-sm">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="wifi-off" class="h-4 w-4 shrink-0 text-red-400"></i>
+          <span id="backend-alert-text">Unable to reach the Railway backend right now. It may be waking up or offline.</span>
+        </div>
+        <button id="retry-connect-btn" type="button"
+                class="shrink-0 rounded-xl border border-red-400/40 bg-red-500/20 px-3.5 py-1.5 font-mono text-xs font-bold text-red-100 transition hover:bg-red-500/35">
+          Retry
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Studio Layout -->
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+
+      <!-- Left: Pairing Studio -->
+      <section id="pairing-portal" class="reveal studio-card rounded-3xl p-6 sm:p-7 lg:col-span-5" aria-labelledby="portal-heading">
+        <div class="mb-6 flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+              <i data-lucide="key-round" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400">Pairing Studio</p>
+              <h2 id="portal-heading" class="font-display text-xl font-bold text-white">Link WhatsApp Device</h2>
+            </div>
+          </div>
+          <span class="rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-300">READY</span>
+        </div>
+
+        <form id="pairing-form" class="space-y-4" novalidate>
+          <div>
+            <label for="whatsapp-number" class="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              WhatsApp Number (Country Code)
+            </label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-amber-400/80">
+                <i data-lucide="phone" class="h-4 w-4"></i>
+              </span>
+              <input
+                id="whatsapp-number"
+                name="number"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="e.g. 923213512243"
+                required
+                class="w-full rounded-xl border border-white/10 bg-zinc-950/90 py-3.5 pl-11 pr-4 font-mono text-base text-white placeholder-zinc-600 outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-500/20"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label for="bot-owner" class="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                Bot Owner Name
+              </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-amber-400/80">
+                  <i data-lucide="user-check" class="h-4 w-4"></i>
+                </span>
+                <input
+                  id="bot-owner"
+                  name="ownerName"
+                  type="text"
+                  value="اعتماد"
+                  class="w-full rounded-xl border border-white/10 bg-zinc-950/90 py-2.5 pl-10 pr-3 text-sm font-semibold text-amber-300 outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-500/20"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="bot-name" class="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                Bot Name
+              </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-400/80">
+                  <i data-lucide="cpu" class="h-4 w-4"></i>
+                </span>
+                <input
+                  id="bot-name"
+                  name="botName"
+                  type="text"
+                  value="AITMAD MD BOT"
+                  class="w-full rounded-xl border border-white/10 bg-zinc-950/90 py-2.5 pl-10 pr-3 font-mono text-sm font-semibold text-white outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-500/20"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="pairing-error" class="hidden items-start gap-2.5 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-xs text-red-200" role="alert">
+            <i data-lucide="alert-circle" class="mt-0.5 h-4 w-4 shrink-0 text-red-400"></i>
+            <span id="pairing-error-text"></span>
+          </div>
+
+          <button
+            id="generate-btn"
+            type="submit"
+            class="btn-amber flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-extrabold tracking-wide active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <i id="generate-btn-icon" data-lucide="sparkles" class="h-4 w-4"></i>
+            <span id="generate-btn-text">Generate Pairing Code</span>
+          </button>
+        </form>
+
+        <div class="accent-line my-6"></div>
+
+        <!-- Pairing Code Vault -->
+        <div class="rounded-2xl border border-white/[0.08] bg-zinc-950/80 p-5">
+          <div class="flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="h-4 w-4 text-amber-400"></i>
+            <h3 class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-300">Pairing Code Vault</h3>
+          </div>
+
+          <div id="pairing-code-display" class="mt-4 flex items-center justify-center py-2" aria-live="polite">
+            <span class="text-xs font-medium text-zinc-500">Your 8-character pairing code will appear here</span>
+          </div>
+
+          <p id="pairing-code-meta" class="mt-1 hidden text-center font-mono text-[11px] text-amber-300/90"></p>
+
+          <button
+            id="copy-code-btn"
+            type="button"
+            disabled
+            class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-400/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-200 transition hover:bg-amber-400/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <i data-lucide="copy" class="h-4 w-4"></i>
+            <span id="copy-code-label">Copy Code</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Live Telemetry -->
+      <section id="network-overview" class="reveal studio-card rounded-3xl p-6 sm:p-7 lg:col-span-7" aria-labelledby="overview-heading">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="icon-tile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
+              <i data-lucide="activity" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">Live Telemetry</p>
+              <h2 id="overview-heading" class="font-display text-xl font-bold text-white">Network overview</h2>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-emerald-300">
+            <span class="dot-pulse h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>LIVE</span>
+          </div>
+        </div>
+
+        <!-- Hero Counter + Signal Wave -->
+        <div class="mt-6 flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">Connected Bots</p>
+            <div class="mt-1.5 flex items-center gap-3">
+              <span id="metric-connected" class="font-mono text-5xl font-extrabold tracking-tight text-white sm:text-6xl">00</span>
+              <i data-lucide="zap" class="h-6 w-6 text-amber-400"></i>
+            </div>
+            <div class="mt-2.5 flex items-center gap-2 text-xs font-medium text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span>Active sessions online</span>
+            </div>
+          </div>
+
+          <div class="flex h-16 items-end gap-1.5 pr-1" aria-hidden="true">
+            <span class="wave-bar h-5" style="animation-delay: 0.0s"></span>
+            <span class="wave-bar h-9" style="animation-delay: 0.15s"></span>
+            <span class="wave-bar h-14" style="animation-delay: 0.3s"></span>
+            <span class="wave-bar h-7" style="animation-delay: 0.1s"></span>
+            <span class="wave-bar h-16" style="animation-delay: 0.45s"></span>
+            <span class="wave-bar h-10" style="animation-delay: 0.25s"></span>
+            <span class="wave-bar h-12" style="animation-delay: 0.55s"></span>
+            <span class="wave-bar h-6" style="animation-delay: 0.2s"></span>
+            <span class="wave-bar h-11" style="animation-delay: 0.4s"></span>
+            <span class="wave-bar h-8" style="animation-delay: 0.05s"></span>
+          </div>
+        </div>
+
+        <!-- Telemetry Mini Stats -->
+        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-zinc-950/75 px-4 py-3.5 transition hover:border-amber-400/25">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 font-mono text-base font-bold text-amber-300">#</div>
+            <div>
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Total Slots</p>
+              <div class="flex items-baseline gap-1.5">
+                <span id="metric-total-slots" class="font-mono text-lg font-bold text-white">--</span>
+                <span id="metric-available-slots" class="font-mono text-[10px] text-amber-300">-- avail</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-zinc-950/75 px-4 py-3.5 transition hover:border-amber-400/25">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-400/10 text-orange-300">
+              <i data-lucide="hourglass" class="h-4 w-4"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Pending</p>
+              <span id="metric-pending" class="font-mono text-lg font-bold text-white">--</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-zinc-950/75 px-4 py-3.5 transition hover:border-amber-400/25">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-400">
+              <i data-lucide="clock" class="h-4 w-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Uptime</p>
+              <div id="metric-uptime" class="truncate font-mono text-sm font-bold text-white">0d 00h 00m 00s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accent-line my-6"></div>
+
+        <!-- Sessions List Header -->
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400">Connected Devices</p>
+            <h3 id="sessions-heading" class="font-display mt-0.5 text-lg font-bold text-white">Active sessions</h3>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-zinc-400">
+              <i data-lucide="refresh-cw" class="h-3 w-3 text-amber-400"></i>
+              AUTO-SYNC 5S
+            </span>
+            <span id="sessions-count-pill" class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] font-bold text-zinc-200">0</span>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="mb-3.5 flex gap-2">
+          <button type="button" data-filter="ALL" class="session-filter-btn rounded-xl border border-amber-400/45 bg-amber-400/15 px-3.5 py-1.5 font-mono text-[11px] font-bold text-amber-200 transition">ALL</button>
+          <button type="button" data-filter="ONLINE" class="session-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-bold text-zinc-400 transition hover:text-white">ONLINE</button>
+          <button type="button" data-filter="PENDING" class="session-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-bold text-zinc-400 transition hover:text-white">PENDING</button>
+        </div>
+
+        <!-- Sessions Container -->
+        <div id="active-sessions-list" class="max-h-[300px] space-y-2.5 overflow-y-auto pr-1">
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 py-10 text-center">
+            <i data-lucide="loader-2" class="mb-2 h-6 w-6 animate-spin text-amber-400"></i>
+            <p class="text-xs text-zinc-400">Fetching live sessions from Railway...</p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4 font-mono text-[11px]">
+          <span class="flex items-center gap-2 text-zinc-400">
+            <i data-lucide="radio" class="h-3.5 w-3.5 text-emerald-400"></i>
+            Real-time network status
+          </span>
+          <span id="last-synced" class="uppercase tracking-wider text-zinc-500">Updated every 5 seconds</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Quick Start Guide -->
+    <section id="quick-start" class="reveal studio-card mt-8 rounded-3xl p-6 sm:p-8" aria-labelledby="guide-heading">
+      <div class="mb-6 flex items-center gap-3.5">
+        <div class="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
+          <i data-lucide="compass" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400">Quick Start</p>
+          <h2 id="guide-heading" class="font-display text-xl font-bold text-white sm:text-2xl">Connect AITMAD MD BOT in 4 steps</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-amber-400/35">
+          <span class="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">01</span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Open WhatsApp</h3>
+            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Launch WhatsApp on your mobile phone and open the menu.</p>
+          </div>
+        </article>
+
+        <article class="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-amber-400/35">
+          <span class="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">02</span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Linked Devices</h3>
+            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Go to <strong class="text-zinc-200">Settings &rarr; Linked Devices</strong> and tap <strong class="text-zinc-200">Link a Device</strong>.</p>
+          </div>
+        </article>
+
+        <article class="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-amber-400/35">
+          <span class="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">03</span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Phone Number Link</h3>
+            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Tap <strong class="text-zinc-200">Link with phone number instead</strong> at the bottom.</p>
+          </div>
+        </article>
+
+        <article class="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-amber-400/35">
+          <span class="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold">04</span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Enter Pairing Code</h3>
+            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Copy the 8-character code from the Vault and enter it to link.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="reveal studio-card mt-6 rounded-3xl p-6 sm:p-8" aria-labelledby="faq-heading">
+      <div class="mb-5 flex items-center gap-3.5">
+        <div class="icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
+          <i data-lucide="help-circle" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400">FAQ &amp; Info</p>
+          <h2 id="faq-heading" class="font-display text-xl font-bold text-white sm:text-2xl">About AITMAD MD BOT</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4">
+          <h3 class="text-sm font-bold text-white">What is AITMAD MD BOT?</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+            <strong class="text-zinc-200">AITMAD MD BOT</strong> is a fast WhatsApp Multi-Device automation bot built with Baileys and hosted on Railway, allowing users to connect with an 8-character pairing code.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4">
+          <h3 class="text-sm font-bold text-white">Is the pairing portal safe?</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+            You link directly through WhatsApp's official <strong class="text-zinc-200">Linked Devices</strong> pairing code option. Active phone numbers are masked in the live activity panel for privacy.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-white/[0.07] bg-zinc-950/75 p-4">
+          <h3 class="text-sm font-bold text-white">Who is the owner?</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+            AITMAD MD BOT is created, managed, and continuously updated by <strong class="text-amber-300">اعتماد</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.06] bg-zinc-950/80 py-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <p class="text-xs font-medium text-zinc-400 sm:text-sm">
+        &copy; 2026 <span class="font-bold text-white">AITMAD MD BOT</span> | Crafted by <span class="font-semibold text-amber-300">اعتماد</span>
+      </p>
+      <div class="flex items-center gap-2 font-mono text-[11px] text-zinc-500">
+        <span>Railway API:</span>
+        <span class="max-w-[240px] truncate text-zinc-400">aitmad-md-bot-v5-production.up.railway.app</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BACKEND_BASE_URL = 'https://aitmad-md-bot-v5-production.up.railway.app';
+
+    const state = {
+      serverOnline: null,
+      connectedCount: 0,
+      pendingCount: 0,
+      totalSlots: 0,
+      availableSlots: 0,
+      uptimeSeconds: 0,
+      sessions: [],
+      sessionFilter: 'ALL',
+      currentPairingCode: '',
+      isGenerating: false
+    };
+
+    let uptimeInterval = null;
+    let pollInterval = null;
+    let toastTimeout = null;
+
+    const serverBadge = document.getElementById('server-status-badge');
+    const serverDot = document.getElementById('server-status-dot');
+    const serverText = document.getElementById('server-status-text');
+    const backendLatencyEl = document.getElementById('backend-latency');
+    const backendAlert = document.getElementById('backend-alert');
+    const backendAlertText = document.getElementById('backend-alert-text');
+    const lastSyncedEl = document.getElementById('last-synced');
+
+    const metricConnected = document.getElementById('metric-connected');
+    const metricPending = document.getElementById('metric-pending');
+    const metricTotalSlots = document.getElementById('metric-total-slots');
+    const metricAvailableSlots = document.getElementById('metric-available-slots');
+    const metricUptime = document.getElementById('metric-uptime');
+
+    const activeSessionsList = document.getElementById('active-sessions-list');
+    const sessionsCountPill = document.getElementById('sessions-count-pill');
+
+    const pairingForm = document.getElementById('pairing-form');
+    const numberInput = document.getElementById('whatsapp-number');
+    const ownerInput = document.getElementById('bot-owner');
+    const botNameInput = document.getElementById('bot-name');
+    const generateBtn = document.getElementById('generate-btn');
+    const generateBtnText = document.getElementById('generate-btn-text');
+    const pairingError = document.getElementById('pairing-error');
+    const pairingErrorText = document.getElementById('pairing-error-text');
+
+    const pairingCodeDisplay = document.getElementById('pairing-code-display');
+    const pairingCodeMeta = document.getElementById('pairing-code-meta');
+    const copyCodeBtn = document.getElementById('copy-code-btn');
+    const copyCodeLabel = document.getElementById('copy-code-label');
+
+    const refreshBtn = document.getElementById('refresh-status-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
+    const retryConnectBtn = document.getElementById('retry-connect-btn');
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function maskNumber(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return 'Unknown';
+      if (digits.length <= 7) {
+        return digits.slice(0, 2) + '****' + digits.slice(-2);
+      }
+      return digits.slice(0, 4) + '****' + digits.slice(-3);
+    }
+
+    function formatUptime(totalSeconds) {
+      const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+      const days = Math.floor(sec / 86400);
+      const hours = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = sec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    }
+
+    function parseUptimeToSeconds(val) {
+      if (typeof val === 'number' && !Number.isNaN(val)) {
+        return val > 1e10 ? Math.floor(val / 1000) : Math.floor(val);
+      }
+      if (typeof val === 'string') {
+        const num = Number(val);
+        if (!Number.isNaN(num)) return Math.floor(num);
+        let total = 0;
+        const d = val.match(/(\d+)\s*d/i);
+        const h = val.match(/(\d+)\s*h/i);
+        const m = val.match(/(\d+)\s*m/i);
+        const s = val.match(/(\d+)\s*s/i);
+        if (d) total += Number(d[1]) * 86400;
+        if (h) total += Number(h[1]) * 3600;
+        if (m) total += Number(m[1]) * 60;
+        if (s) total += Number(s[1]);
+        return total;
+      }
+      return 0;
+    }
+
+    function setServerBadge(online, latencyMs) {
+      state.serverOnline = online;
+      serverBadge.classList.remove('badge-online', 'badge-offline', 'badge-checking');
+      serverDot.classList.remove('bg-emerald-400', 'bg-red-400', 'bg-amber-400');
+
+      if (online) {
+        serverBadge.classList.add('badge-online');
+        serverDot.classList.add('bg-emerald-400');
+        serverText.textContent = 'ONLINE';
+        backendLatencyEl.textContent = latencyMs ? `${latencyMs}ms live` : 'Connected';
+        backendLatencyEl.className = 'font-mono text-emerald-400';
+        backendAlert.classList.add('hidden');
+        backendAlert.classList.remove('flex');
+      } else {
+        serverBadge.classList.add('badge-offline');
+        serverDot.classList.add('bg-red-400');
+        serverText.textContent = 'OFFLINE';
+        backendLatencyEl.textContent = 'Unreachable';
+        backendLatencyEl.className = 'font-mono text-red-400';
+        backendAlert.classList.remove('hidden');
+        backendAlert.classList.add('flex');
+      }
+    }
+
+    function renderMetrics() {
+      metricConnected.textContent = state.serverOnline ? String(state.connectedCount).padStart(2, '0') : '00';
+      metricPending.textContent = state.serverOnline ? String(state.pendingCount).padStart(2, '0') : '--';
+      metricTotalSlots.textContent = state.serverOnline ? String(state.totalSlots).padStart(2, '0') : '--';
+
+      if (state.serverOnline) {
+        metricAvailableSlots.textContent = `${state.availableSlots} avail`;
+        metricUptime.textContent = formatUptime(state.uptimeSeconds);
+      } else {
+        metricAvailableSlots.textContent = '-- avail';
+        metricUptime.textContent = '0d 00h 00m 00s';
+      }
+    }
+
+    function renderSessions() {
+      const filtered = state.sessions.filter((item) => {
+        if (state.sessionFilter === 'ALL') return true;
+        return item.status === state.sessionFilter;
+      });
+
+      sessionsCountPill.textContent = `${filtered.length}`;
+
+      if (!state.serverOnline) {
+        activeSessionsList.innerHTML = `
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-red-500/25 bg-red-500/5 py-9 px-4 text-center">
+            <i data-lucide="server-off" class="mb-2 h-6 w-6 text-red-400"></i>
+            <p class="text-xs font-medium text-red-200">Server is currently offline</p>
+            <p class="mt-1 text-[11px] text-zinc-400">Live session telemetry will appear automatically once Railway responds.</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      if (filtered.length === 0) {
+        activeSessionsList.innerHTML = `
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 py-9 px-4 text-center">
+            <i data-lucide="inbox" class="mb-2 h-6 w-6 text-zinc-500"></i>
+            <p class="text-xs font-medium text-zinc-300">No ${state.sessionFilter === 'ALL' ? '' : state.sessionFilter.toLowerCase() + ' '}sessions found</p>
+            <p class="mt-1 text-[11px] text-zinc-500">Generate a pairing code to connect a WhatsApp bot.</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      activeSessionsList.innerHTML = filtered.map((session) => {
+        const isOnline = session.status === 'ONLINE';
+        const pillClass = isOnline
+          ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+          : 'border-amber-400/35 bg-amber-500/15 text-amber-300';
+        const dotClass = isOnline ? 'bg-emerald-400' : 'bg-amber-400';
+
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-zinc-950/80 px-4 py-3 transition hover:border-amber-400/30">
+            <div class="flex min-w-0 items-center gap-3">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-amber-300">
+                <i data-lucide="smartphone" class="h-4 w-4"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="truncate font-mono text-sm font-semibold text-white">${session.masked}</p>
+                <p class="text-[11px] text-zinc-500">${session.label || 'WhatsApp device'}</p>
+              </div>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-bold ${pillClass}">
+              <span class="h-1.5 w-1.5 rounded-full ${dotClass}"></span>
+              ${session.status}
+            </span>
+          </div>`;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function normalizeSessions(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList.map((entry) => {
+        if (typeof entry === 'string') {
+          return {
+            masked: entry.includes('*') ? entry : maskNumber(entry),
+            status: 'ONLINE',
+            label: 'WhatsApp device'
+          };
+        }
+        const num = entry.number || entry.phone || entry.jid || entry.id || '';
+        const rawStatus = String(entry.status || entry.state || 'ONLINE').toUpperCase();
+        const status = rawStatus.includes('PEND') || rawStatus.includes('PAIR') ? 'PENDING' : 'ONLINE';
+        return {
+          masked: String(num).includes('*') ? num : maskNumber(num),
+          status,
+          label: entry.botName || entry.name || 'WhatsApp device'
+        };
+      });
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 9000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal, mode: 'cors' });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchBackendStatus() {
+      refreshIcon.classList.add('animate-spin');
+      const startTime = performance.now();
+      const candidatePaths = ['/status', '/api/status', '/health', '/sessions', '/'];
+
+      let connected = false;
+      let payload = null;
+      let latencyMs = null;
+
+      for (const path of candidatePaths) {
+        try {
+          const res = await fetchWithTimeout(`${BACKEND_BASE_URL}${path}`, { method: 'GET' }, 8000);
+          latencyMs = Math.round(performance.now() - startTime);
+          if (res.ok) {
+            connected = true;
+            const contentType = res.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+              payload = await res.json();
+              break;
+            } else if (path === '/') {
+              break;
+            }
+          }
+        } catch (err) {
+          // Try next endpoint
+        }
+      }
+
+      refreshIcon.classList.remove('animate-spin');
+
+      if (!connected) {
+        setServerBadge(false, null);
+        backendAlertText.textContent = 'Railway backend is unreachable or waking up. Auto-retrying every 5s.';
+        lastSyncedEl.textContent = `Last check: ${new Date().toLocaleTimeString()}`;
+        renderMetrics();
+        renderSessions();
+        return;
+      }
+
+      setServerBadge(true, latencyMs);
+      lastSyncedEl.textContent = `Synced: ${new Date().toLocaleTimeString()}`;
+
+      if (payload && typeof payload === 'object') {
+        const data = payload.data || payload;
+        const sessionsRaw = data.sessions || data.activeSessions || data.connectedNumbers || data.bots || data.numbers || [];
+        const normalized = normalizeSessions(sessionsRaw);
+
+        const connectedCount = Number(
+          data.connected ?? data.connectedCount ?? data.active ?? data.online ?? normalized.filter(s => s.status === 'ONLINE').length
+        ) || 0;
+
+        const pendingCount = Number(
+          data.pending ?? data.pendingCount ?? data.pairingRequests ?? normalized.filter(s => s.status === 'PENDING').length
+        ) || 0;
+
+        const totalSlots = Number(data.totalSlots ?? data.maxSlots ?? data.slots ?? Math.max(connectedCount + pendingCount, 10)) || 0;
+        const availableSlots = data.availableSlots !== undefined
+          ? Number(data.availableSlots)
+          : Math.max(0, totalSlots - connectedCount);
+
+        const uptimeSec = parseUptimeToSeconds(data.uptime ?? data.uptimeSeconds ?? data.serverUptime ?? 0);
+
+        state.sessions = normalized;
+        state.connectedCount = connectedCount;
+        state.pendingCount = pendingCount;
+        state.totalSlots = totalSlots;
+        state.availableSlots = availableSlots;
+        state.uptimeSeconds = uptimeSec;
+      }
+
+      renderMetrics();
+      renderSessions();
+    }
+
+    function renderPairingCode(code, number) {
+      state.currentPairingCode = code;
+      const cleanCode = code.replace(/\s+/g, '');
+      pairingCodeDisplay.innerHTML = `
+        <div class="vault-code-box inline-flex items-center justify-center rounded-2xl px-6 py-4">
+          <span class="relative z-10 whitespace-nowrap font-mono text-2xl font-extrabold tracking-[0.22em] text-amber-300 sm:text-3xl">${cleanCode}</span>
+        </div>`;
+
+      pairingCodeMeta.textContent = `Generated for ${maskNumber(number)} • Expires shortly`;
+      pairingCodeMeta.classList.remove('hidden');
+      copyCodeBtn.disabled = false;
+    }
+
+    function showPairingError(msg) {
+      pairingErrorText.textContent = msg;
+      pairingError.classList.remove('hidden');
+      pairingError.classList.add('flex');
+    }
+
+    function hidePairingError() {
+      pairingError.classList.add('hidden');
+      pairingError.classList.remove('flex');
+    }
+
+    async function handleGeneratePairingCode(e) {
+      e.preventDefault();
+      if (state.isGenerating) return;
+
+      hidePairingError();
+      const rawNumber = numberInput.value.replace(/\D/g, '');
+      const ownerName = ownerInput.value.trim() || 'اعتماد';
+      const botName = botNameInput.value.trim() || 'AITMAD MD BOT';
+
+      if (rawNumber.length < 10 || rawNumber.length > 15) {
+        showPairingError('Please enter a valid WhatsApp number with country code (10–15 digits, e.g. 923213512243).');
+        numberInput.focus();
+        return;
+      }
+
+      state.isGenerating = true;
+      generateBtn.disabled = true;
+      generateBtnText.textContent = 'Requesting Pairing Code...';
+
+      const qs = `number=${encodeURIComponent(rawNumber)}&phone=${encodeURIComponent(rawNumber)}&phoneNumber=${encodeURIComponent(rawNumber)}&phone_number=${encodeURIComponent(rawNumber)}&owner=${encodeURIComponent(ownerName)}&botName=${encodeURIComponent(botName)}`;
+      const jsonBody = JSON.stringify({
+        number: rawNumber,
+        phone: rawNumber,
+        phoneNumber: rawNumber,
+        phone_number: rawNumber,
+        ownerName,
+        owner: ownerName,
+        botName
+      });
+
+      const attempts = [
+        () => fetchWithTimeout(`${BACKEND_BASE_URL}/code?${qs}`, { method: 'GET' }, 15000),
+        () => fetchWithTimeout(`${BACKEND_BASE_URL}/pair?${qs}`, { method: 'GET' }, 15000),
+        () => fetchWithTimeout(`${BACKEND_BASE_URL}/pair`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonBody
+        }, 15000),
+        () => fetchWithTimeout(`${BACKEND_BASE_URL}/code`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonBody
+        }, 15000),
+        () => fetchWithTimeout(`${BACKEND_BASE_URL}/api/pair`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonBody
+        }, 15000),
+        () => fetchWithTimeout(`${BACKEND_BASE_URL}/api/code?${qs}`, { method: 'GET' }, 15000)
+      ];
+
+      let generatedCode = null;
+      let lastErrorMsg = 'Could not reach the Railway backend. It may be waking up or offline.';
+
+      for (const attempt of attempts) {
+        try {
+          const res = await attempt();
+          const text = await res.text();
+          let data = null;
+          try {
+            data = JSON.parse(text);
+          } catch (_) {
+            data = null;
+          }
+
+          if (res.ok) {
+            const candidate = data?.code || data?.pairingCode || data?.data?.code || data?.data?.pairingCode;
+            if (candidate) {
+              generatedCode = String(candidate).trim();
+              break;
+            }
+            const match = text.match(/\b([A-Z0-9]{4}-[A-Z0-9]{4}|[A-Z0-9]{8})\b/i);
+            if (match) {
+              generatedCode = match[1].toUpperCase();
+              break;
+            }
+          } else if (data?.error || data?.message) {
+            lastErrorMsg = data.error || data.message;
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            lastErrorMsg = 'Request timed out while waiting for the Railway server to wake up. Please try again.';
+          }
+        }
+      }
+
+      state.isGenerating = false;
+      generateBtn.disabled = false;
+      generateBtnText.textContent = 'Generate Pairing Code';
+
+      if (generatedCode) {
+        renderPairingCode(generatedCode, rawNumber);
+        showToast('Pairing code generated!');
+        fetchBackendStatus();
+      } else {
+        showPairingError(lastErrorMsg);
+      }
+    }
+
+    async function copyPairingCode() {
+      if (!state.currentPairingCode) return;
+      const text = state.currentPairingCode;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error('Clipboard API unavailable');
+        }
+      } catch (_) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      copyCodeLabel.textContent = 'Copied!';
+      showToast(`Code ${text} copied to clipboard`);
+      setTimeout(() => {
+        copyCodeLabel.textContent = 'Copy Code';
+      }, 2000);
+    }
+
+    document.querySelectorAll('.session-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.sessionFilter = btn.dataset.filter;
+        document.querySelectorAll('.session-filter-btn').forEach((b) => {
+          const active = b.dataset.filter === state.sessionFilter;
+          b.className = active
+            ? 'session-filter-btn rounded-xl border border-amber-400/45 bg-amber-400/15 px-3.5 py-1.5 font-mono text-[11px] font-bold text-amber-200 transition'
+            : 'session-filter-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-bold text-zinc-400 transition hover:text-white';
+        });
+        renderSessions();
+      });
+    });
+
+    pairingForm.addEventListener('submit', handleGeneratePairingCode);
+    copyCodeBtn.addEventListener('click', copyPairingCode);
+    refreshBtn.addEventListener('click', fetchBackendStatus);
+    retryConnectBtn.addEventListener('click', fetchBackendStatus);
+
+    // Smooth Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      fetchBackendStatus();
+
+      uptimeInterval = setInterval(() => {
+        if (state.serverOnline) {
+          state.uptimeSeconds += 1;
+          metricUptime.textContent = formatUptime(state.uptimeSeconds);
+        }
+      }, 1000);
+
+      pollInterval = setInterval(fetchBackendStatus, 5000);
+    });
+  </script>
+</body>
+</html>
